@@ -1,0 +1,61 @@
+.store-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin: 10px;
+  gap: 10px;
+}
+
+.store-item {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(233, 233, 233);
+  height: fit-content;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.shop-item-image {
+  height: 35vh;
+  object-fit: contain;
+  padding: 15px;
+  background-color: white;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.shop-item-name {
+  height: 10vh;
+  margin-bottom: 15px;
+}
+
+.shop-item-price {
+  font-weight: bold;
+}
+
+.inputs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+#num-of-items {
+  width: 5vw;
+  height: 5vh;
+  padding-left: 5px;
+}
+
+.add-item-btn {
+  margin-left: 5px;
+  width: 100%;
+  background-color: black;
+  color: white;
+  border: none;
+  height: 5vh;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-item-btn:active {
+  background-color: rgb(40, 40, 40);
+}
