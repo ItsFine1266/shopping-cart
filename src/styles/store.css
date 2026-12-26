@@ -8,10 +8,10 @@
 .store-item {
   display: flex;
   flex-direction: column;
-  background-color: rgb(233, 233, 233);
   height: fit-content;
   padding: 20px;
   border-radius: 10px;
+  border: 1px solid black;
 }
 
 .shop-item-image {
@@ -39,7 +39,7 @@
   margin-top: 10px;
 }
 
-#num-of-items {
+.num-of-items {
   width: 5vw;
   height: 5vh;
   padding-left: 5px;

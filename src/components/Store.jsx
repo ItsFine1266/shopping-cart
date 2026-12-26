@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
-export default function Store() {
+export let cartItems = []
+
+export function getStoreData() {
   const [storeData, setStoreData] = useState();
 
   useEffect(() => {
@@ -8,6 +10,19 @@ export default function Store() {
       .then(response => response.json())
       .then(data => setStoreData(data))
   }, []);
+
+  return storeData;
+}
+
+export default function Store() {
+  const storeData = getStoreData();
+  const [cart, setCartItem] = useState([]);
+
+  const addItemToCart = (id) => {
+    setCartItem([...cart, storeData.filter(item => item.id === id)])
+  }
+
+  cartItems = [...cart];
 
   return (
     storeData && (
@@ -19,8 +34,8 @@ export default function Store() {
               <h4 className="shop-item-name">{item.title}</h4>
               <p className="shop-item-price">£{item.price}</p>
               <div className="inputs">
-                <input type="number" id="num-of-items" />
-                <button className="add-item-btn">Add to basket</button>
+                <input type="number" className="num-of-items" id={item.id} value={0} onChange={() => updateCount()} />
+                <button className="add-item-btn" onClick={() => addItemToCart(item.id)}>Add to basket</button>
               </div>
             </div>
           )
